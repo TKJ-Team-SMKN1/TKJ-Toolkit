@@ -2,24 +2,26 @@ import sys
 
 from PyQt6.QtWidgets import (
     QApplication,
+    QGroupBox,
+    QHBoxLayout,
     QLabel,
     QLineEdit,
-    QPushButton,
-    QVBoxLayout,
-    QHBoxLayout,
-    QWidget,
-    QGroupBox,
     QMessageBox,
+    QPushButton,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
 )
 
+from GUI.ipv6 import IPv6Calculator
 from IPv4 import (
-    validate_ip,
-    validate_cidr,
-    get_subnet,
-    get_network_address,
     get_broadcast,
-    get_usable_hosts,
+    get_network_address,
+    get_subnet,
     get_total_addresses,
+    get_usable_hosts,
+    validate_cidr,
+    validate_ip,
 )
 
 
@@ -148,8 +150,12 @@ class IPv4Calculator(QWidget):
 def main():
     app = QApplication(sys.argv)
 
-    window = IPv4Calculator()
-    window.show()
+    tabs = QTabWidget()
+    tabs.setWindowTitle("TKJ Toolkit")
+    tabs.addTab(IPv4Calculator(), "IPv4 Calculator")
+    tabs.addTab(IPv6Calculator(), "IPv6 Calculator")
+    tabs.setMinimumWidth(550)
+    tabs.show()
 
     sys.exit(app.exec())
 
