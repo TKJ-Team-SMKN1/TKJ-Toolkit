@@ -14,5 +14,5 @@ def validate_ip(ip: str) -> str:
     try:
         address = ipaddress.IPv4Address(ip.strip())
         return str(address)
-    except ipaddress.AddressValueError as exc:
+    except (AttributeError, ipaddress.AddressValueError) as exc:
         raise ValueError("Invalid IPv4 address") from exc

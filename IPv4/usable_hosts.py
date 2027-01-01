@@ -1,7 +1,4 @@
-import ipaddress
-
-from .ip_addr import validate_ip
-from .cidr import validate_cidr
+from ._network import get_network
 
 
 def get_usable_hosts(ip: str, cidr: str) -> dict:
@@ -13,14 +10,8 @@ def get_usable_hosts(ip: str, cidr: str) -> dict:
         /31      -> both addresses usable
         /32      -> single address
     """
-    ip = validate_ip(ip)
-    prefix = validate_cidr(cidr)
-
-    network = ipaddress.IPv4Network(
-        f"{ip}/{prefix}",
-        strict=False
-    )
-
+    network = get_network(ip, cidr)
+    prefix = network.prefixlen
     total = network.num_addresses
 
     if prefix <= 30:
@@ -33,7 +24,7 @@ def get_usable_hosts(ip: str, cidr: str) -> dict:
         last = network.broadcast_address
         usable = 2
 
-    else:  # /32
+    else:
         first = network.network_address
         last = network.network_address
         usable = 1

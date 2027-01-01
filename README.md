@@ -6,35 +6,52 @@ Bahasa Indonesia: [README-ID.md](README-ID.md)
 
 ## Project status
 
-- **Version:** V1.0.0
-- **Current module:** IPv4 Calculator
+- **Version:** V1.1.0
+- **Current modules:** IPv4 Calculator and IPv6 Calculator
 - **Status:** Development
 
-## Features — IPv4 Calculator
+## Features
+
+### IPv4 Calculator
 
 - IPv4 address and CIDR validation
 - Subnet mask, network address, and broadcast address
 - First and last usable host
 - Usable host count and total IPv4 address count
 - Standard IPv4 edge-case handling, including /31 and /32
+- Shared internal network construction to keep calculations consistent
+
+### IPv6 Calculator
+
+- IPv6 address validation and normalized compressed output
+- CIDR validation from /0 through /128, with or without a leading slash
+- IPv6 network address calculation
+- Total IPv6 address count
+- First and last usable host and usable host count
+- Explicit handling for /127 point-to-point and /128 single-address networks
+
+IPv6 does not use a dotted-decimal subnet mask or broadcast addresses. For prefixes up to /126, the subnet-router anycast address is excluded from the usable host range. Scoped addresses such as `fe80::1%eth0` are rejected because they are not network-prefix inputs.
 
 ## Architecture
 
 ```text
 Toolkit-TKJ/
-├── GUI/              # PyQt6 graphical interface
+├── GUI/              # PyQt6 tabbed graphical interface
 ├── IPv4/             # IPv4 validation and calculation logic
-├── IPv4-Dev/         # Automated tests
+├── IPv4-Dev/         # IPv4 automated tests
+├── IPv6/             # IPv6 validation and calculation logic
+├── IPv6-Dev/         # IPv6 automated tests
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── requirements-alpine.txt
+├── pytest.ini
 ├── README.md
 ├── README-ID.md
 ├── VERSION.md
 └── LICENSE
 ```
 
-The GUI consumes functions from the IPv4 package; calculation logic is not duplicated in the interface layer.
+Both GUI tabs consume functions from their respective packages. Calculation logic is not duplicated in the interface layer.
 
 ## Requirements
 
@@ -43,13 +60,14 @@ The GUI consumes functions from the IPv4 package; calculation logic is not dupli
 - PyQt6 for the graphical interface
 
 Python dependencies are listed separately:
+
 - `requirements.txt` — standard runtime dependencies
 - `requirements-dev.txt` — development and testing dependencies
-- `requirements-alpine.txt` — Alpine Linux Python dependencies
+- `requirements-alpine.txt` — Python dependencies for Alpine Linux, with PyQt6 installed by `apk`
 
 ## Installation
 
-### Standard Linux
+### Linux general
 
 ```bash
 python -m pip install -r requirements.txt
@@ -64,20 +82,20 @@ python -m pip install -r requirements-alpine.txt
 python -m GUI.main
 ```
 
-A graphical display server is required to run the GUI.
+The application requires a graphical display server. The main window provides separate **IPv4 Calculator** and **IPv6 Calculator** tabs.
 
-## Development and tests
+## Development and testing
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest -v
 ```
 
-Run commands from the repository root.
+Run commands from the repository root. `pytest.ini` uses the `importlib` import mode so equally named test modules in the IPv4 and IPv6 test directories can be collected together.
 
 ## Scope and roadmap
 
-V1 focuses on IPv4 calculations. IPv6, VLSM, DNS utilities, network diagnostics, and packet/protocol analysis are future development areas and are not represented as implemented features.
+V1 focuses on IPv4 and IPv6 calculations. VLSM, DNS utilities, network diagnostics, and packet/protocol analysis remain future development areas and are not represented as implemented features.
 
 ## Versioning
 

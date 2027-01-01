@@ -6,11 +6,11 @@ TKJ Network Toolkit
 
 ## Current Version
 
-V1.0.0
+V1.1.0
 
-## Current Module
+## Current Modules
 
-IPv4 Calculator
+IPv4 Calculator and IPv6 Calculator
 
 ## Status
 
@@ -18,21 +18,26 @@ Development Release
 
 ---
 
-## V1.0.0 Scope
+## V1.1.0 Scope
 
-V1.0.0 introduces the initial IPv4 networking module with the following capabilities:
+V1.1.0 modernizes the IPv4 internals and introduces the initial IPv6 module.
 
-- IPv4 address validation
-- CIDR prefix validation
-- Subnet mask calculation
+IPv4 improvements:
+
+- Shared internal network construction
+- Consistent validation and calculation behavior
+- Expanded CIDR validation tests
+
+IPv6 capabilities:
+
+- IPv6 address validation and normalization
+- CIDR validation from /0 through /128
 - Network address calculation
-- Broadcast address calculation
-- First usable host calculation
-- Last usable host calculation
-- Usable host calculation
 - Total address calculation
+- First and last usable host calculation
+- Explicit /127 and /128 handling
 
-The graphical interface is implemented using PyQt6.
+The graphical interface provides separate IPv4 and IPv6 tabs using PyQt6.
 
 ---
 
@@ -76,9 +81,9 @@ Experimental or incomplete features should not be treated as part of a stable re
 
 ## Development Direction
 
-The initial release establishes the IPv4 foundation of TKJ Network Toolkit.
+The current release establishes IPv4 and IPv6 calculation foundations.
 
-Future releases may introduce additional networking modules, including IPv6, VLSM, DNS utilities, diagnostics, packet analysis, and other networking tools.
+Future releases may introduce additional networking modules, including VLSM, DNS utilities, diagnostics, packet analysis, and other networking tools.
 
 ---
 
